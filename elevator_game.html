@@ -17,7 +17,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6138840929831792"
      crossorigin="anonymous"></script>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Nunito:wght@400;700;900&family=VT323&family=Permanent+Marker&family=Audiowide&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; font-family: 'Nunito', sans-serif; background: #0d1220; overflow: hidden; }
@@ -369,6 +369,119 @@ html, body { height: 100%; font-family: 'Nunito', sans-serif; background: #0d122
   transition: opacity 0.2s;
 }
 #privacy-accept:hover { opacity: 0.85; }
+</style>
+<style>
+/* =========================================================
+   THEME LAYER: RETRO-FUTURE / CYBERPUNK + HANDWRITTEN
+   Overrides only — game layout and logic untouched.
+   ========================================================= */
+:root {
+  --ink:#07060d; --cyan:#19f0ff; --magenta:#ff2bd6; --acid:#d4ff3a;
+  --marker:#ff3b30; --chalk:#fff6e0;
+}
+html, body { background: var(--ink); }
+
+#game-wrap {
+  background:
+    radial-gradient(ellipse at 50% 108%, rgba(255,43,135,0.35), transparent 55%),
+    radial-gradient(ellipse at 10% 0%, rgba(255,43,214,0.16), transparent 45%),
+    radial-gradient(ellipse at 90% 20%, rgba(25,240,255,0.10), transparent 45%),
+    var(--ink);
+}
+/* perspective grid floor instead of stars */
+#game-wrap::before {
+  background-image:
+    linear-gradient(rgba(255,43,214,0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,43,214,0.55) 1px, transparent 1px);
+  background-size: 44px 44px;
+  top: auto; height: 45%;
+  transform: perspective(260px) rotateX(60deg);
+  transform-origin: bottom center;
+  -webkit-mask: linear-gradient(to top, #000 10%, transparent 90%);
+          mask: linear-gradient(to top, #000 10%, transparent 90%);
+  opacity: .45;
+}
+/* CRT scanlines */
+#game-wrap::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 400;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px);
+}
+
+#back-link {
+  font-family: 'VT323', monospace; font-size: 18px; font-weight: 400; letter-spacing: 1px;
+  color: var(--cyan); background: rgba(7,6,13,0.85);
+  border: 1px solid var(--cyan); border-radius: 0; padding: 2px 10px;
+  box-shadow: 0 0 12px rgba(25,240,255,0.35);
+}
+#back-link:hover { color: var(--ink); background: var(--cyan); border-color: var(--cyan); }
+
+/* building + car */
+#building { border-color: var(--magenta); border-radius: 0; box-shadow: 0 0 18px rgba(255,43,214,0.45); }
+.floor { background: #110c22; border-bottom-color: #2a1f4a; }
+.floor.active-floor { background: #1d1540; box-shadow: inset 0 0 14px rgba(25,240,255,0.22); }
+.floor-label { color: var(--cyan); }
+.shaft-door-l, .shaft-door-r { background: #07060d; border-color: #2a1f4a; }
+#elevator-car { border-color: var(--cyan); background: linear-gradient(180deg, #2a1e60, #160f38); box-shadow: 0 0 14px rgba(25,240,255,0.7); border-radius: 0; }
+#car-door-l { background: linear-gradient(160deg, #3d2c8a 0%, #261a5e 55%, #170f3d 100%); border-right-color: rgba(25,240,255,0.5); }
+#car-door-r { background: linear-gradient(200deg, #3d2c8a 0%, #261a5e 55%, #170f3d 100%); border-left-color: rgba(25,240,255,0.5); }
+#car-door-l::before, #car-door-r::before { background: rgba(25,240,255,0.4); }
+#car-floor-display { color: var(--cyan); }
+
+/* readouts */
+#panel-display { border-color: var(--cyan); border-radius: 0; box-shadow: 0 0 14px rgba(25,240,255,0.25), inset 0 0 18px rgba(25,240,255,0.08); }
+.disp-label { color: #6a62a0; }
+.disp-number { font-family: 'VT323', monospace; font-size: 40px; font-weight: 400; color: #ff6a2a; }
+.disp-name { color: var(--cyan); }
+
+#score-area { background: rgba(18,13,36,0.8); border-color: rgba(25,240,255,0.25); border-radius: 0; }
+.s-label { color: #8f88b5; }
+.s-value { font-family: 'VT323', monospace; font-size: 22px; font-weight: 400; color: var(--acid); text-shadow: 0 0 8px rgba(212,255,58,0.5); }
+
+#mission-box { background: rgba(255,246,224,0.04); border: 1px dashed rgba(255,246,224,0.35); border-radius: 0; position: relative; }
+.m-label { font-family: 'Permanent Marker', cursive; font-size: 11px; color: var(--marker); letter-spacing: 1px; transform: rotate(-3deg); }
+.m-text { font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: 13px; color: var(--chalk); letter-spacing: .3px; }
+
+/* control panel */
+#panel {
+  background: linear-gradient(180deg, #140f2a, #0b0818);
+  border: 2px solid var(--magenta); border-radius: 0;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  box-shadow: 0 0 24px rgba(255,43,214,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+#btn-grid { background: rgba(0,0,0,0.35); border-color: rgba(25,240,255,0.2); border-radius: 0; }
+.floor-btn {
+  background: radial-gradient(circle at 35% 35%, #2c2160, #0e0a24); color: var(--cyan);
+  box-shadow: 0 4px 0 #05030f, 0 4px 8px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 2px #2d2266;
+}
+.floor-btn:active:not(:disabled) { box-shadow: 0 1px 0 #05030f, 0 2px 4px rgba(0,0,0,0.6), 0 0 0 2px #2d2266; }
+
+#status-bar {
+  font-family: 'VT323', monospace; font-size: 15px; letter-spacing: 1px;
+  color: var(--cyan); border-color: rgba(25,240,255,0.4); border-radius: 0;
+  background: rgba(7,6,13,0.75);
+}
+#status-bar::before { content: '> '; color: var(--magenta); }
+
+#music-badge { font-family: 'VT323', monospace; font-size: 13px; color: var(--acid); background: rgba(7,6,13,0.8); border-color: var(--acid); border-radius: 0; }
+
+/* passcode modal */
+#passcode-box { border-radius: 0; border-color: var(--magenta); box-shadow: 0 0 40px rgba(255,43,214,0.45); }
+#passcode-title { font-family: 'Audiowide', sans-serif; }
+#passcode-display { font-family: 'VT323', monospace; font-size: 36px; border-radius: 0; }
+#passcode-hint { font-family: 'Permanent Marker', cursive; font-size: 12px; color: var(--acid); transform: rotate(-2deg); }
+
+/* privacy banner */
+#privacy-banner { border-top: 1px solid var(--magenta); background: rgba(15,12,28,0.97); }
+#privacy-banner p { color: #8f88b5; }
+#privacy-banner a { color: var(--cyan); }
+#privacy-accept {
+  font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: 0.85rem; letter-spacing: 0;
+  background: var(--acid); color: var(--ink); border-radius: 0; transform: rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game-wrap::before { animation: none; }
+}
 </style>
 </head>
 <body>
